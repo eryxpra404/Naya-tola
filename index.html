@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naya Tola — New Year 2027</title>
+<style>
+:root{--bg:#081020;--panel:#121e34;--gold:#f4d28a;--muted:#b2bfd3;--line:#2c3b57}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#2b416a,#0b1428 48%,#070b15);color:#fff;font-family:system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:20px 16px 45px}.top{display:flex;justify-content:space-between;color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:13px}
+main{min-height:80vh;display:grid;place-items:center}.screen{display:none;text-align:center;width:100%;max-width:650px}.screen.active{display:block}.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font:clamp(42px,10vw,76px)/1.05 Georgia,serif;color:#fff1d0;margin:15px 0}h2{font:clamp(30px,7vw,48px) Georgia,serif;color:#fff0cf;margin:14px 0}p{color:var(--muted);line-height:1.7}
+.hero{font-size:clamp(17px,3vw,22px);max-width:560px;margin:20px auto 30px}.wish{font:clamp(22px,5vw,34px)/1.45 Georgia,serif;color:#ffe2a0;margin:25px auto}.smile{font-size:19px;color:#fff}
+button{border:0;border-radius:14px;padding:14px 23px;background:linear-gradient(135deg,#f8dfa4,#c99a45);color:#1c1a1a;font-weight:800;font-size:15px;cursor:pointer;margin:5px}
+.secondary{background:#1c2b46;color:#ffe8b6;border:1px solid #3a4a67}
+input,textarea{width:100%;background:#0b1427;border:1px solid #3a4b69;border-radius:13px;padding:15px;color:white;font:inherit}textarea{resize:vertical}.field{max-width:470px;margin:24px auto}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:400px;margin:28px auto}.num{aspect-ratio:1;border-radius:50%;font-size:32px;color:#101726;font-weight:900;border:3px solid #ffffff35;margin:0}.n1{background:#ffa58d}.n2{background:#f4d16e}.n3{background:#91d7b4}.n4{background:#9ebaff}.n5{background:#d2a5ef}.n6{background:#f39fbd}.n7{background:#8edbe4}.n8{background:#c9dc91}.n9{background:#e8b87e}
+.card{background:linear-gradient(145deg,#152440,#0e172a);border:1px solid var(--line);border-radius:22px;padding:20px;margin:22px auto;max-width:550px}
+canvas{display:block;width:100%;height:270px;background:#081225;border:1px dashed #536581;border-radius:15px;touch-action:none;margin:16px auto}
+.status{min-height:28px;color:var(--gold);font-size:14px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer{text-align:center;color:#7889a5;font-size:12px;margin-top:25px}.spark{font-size:40px;color:var(--gold);letter-spacing:10px}
+</style></head><body><div class="wrap">
+<header class="top"><span>✦ NAYA TOLA</span><span>NEW YEAR 2027</span></header><main>
+<section id="welcome" class="screen active"><div class="spark">✧ ✦ ✧</div><div class="eyebrow">A new year · A new beginning</div><h1>Hello,<br><span style="color:var(--gold)">Naya Tola!</span></h1><p class="hero">नया टोला के समस्त निवासियों को नववर्ष 2027 की हार्दिक शुभकामनाएँ!</p><button onclick="go('choose')">Celebrate with us →</button></section>
+<section id="choose" class="screen"><div class="eyebrow">A little bit of destiny</div><h2>Choose your lucky number</h2><p>Tap any number to reveal your personal New Year wish.</p><div class="numbers" id="numbers"></div></section>
+<section id="wish" class="screen"><div class="spark">✧ ✦ ✧</div><div class="eyebrow">A special wish for you</div><h2 id="wishTitle"></h2><div class="wish" id="wishText"></div><p class="smile" id="smileText"></p><button onclick="go('name')">Continue →</button></section>
+<section id="name" class="screen"><div class="eyebrow">Let's make it personal</div><h2>By the way,<br>what's your name?</h2><div class="field"><input id="visitorName" maxlength="40" placeholder="Enter your name"></div><button onclick="saveName()">Continue →</button><p class="status" id="nameStatus"></p></section>
+<section id="game" class="screen"><div class="eyebrow">The fun challenge</div><h2>Make a Perfect Circle ○</h2><p>Draw a circle, save your attempt, and try up to 3 times. Your best score counts.</p><div class="card"><p>Attempt <b id="attempt">1</b> / 3 · Best <b id="best">—</b></p><canvas id="draw" width="900" height="540"></canvas><div class="status" id="gameStatus">Draw a complete circle above.</div><div class="actions"><button class="secondary" onclick="clearDraw()">Clear</button><button id="saveTry" onclick="saveTry()" disabled>Save this attempt</button></div></div><button id="gameContinue" onclick="finishGame()" disabled>Continue →</button></section>
+<section id="message" class="screen"><div class="eyebrow">A note to our team</div><h2>Would you like to leave a message for our team?</h2><p>Your thoughts, suggestions or wishes would mean a lot to us.</p><div class="field"><textarea id="msg" rows="5" maxlength="700" placeholder="Write your message here…"></textarea></div><button id="sendBtn" onclick="sendMessage()">Send Message</button><p class="status" id="sendStatus"></p><button class="secondary" onclick="go('thanks')">Skip →</button></section>
+<section id="thanks" class="screen"><div class="spark">✦ ✧ ✦</div><div class="eyebrow">With love, from Naya Tola</div><h1>Thank<br><span style="color:var(--gold)">You!</span></h1><div class="wish">Thank You for Being a Part of Naya Tola! ❤️</div><p>आपका आने वाला साल खुशियों से भरा रहे। हमेशा मुस्कुराते रहिए।</p><h2 style="color:var(--gold)">Keep Smiling!</h2><p>You look wonderful when you smile. ✨</p><button onclick="location.reload()">Celebrate again ↻</button></section>
+</main><footer>MADE WITH ♥ FOR NAYA TOLA · 2027</footer></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+// Paste your Firebase web app config here (setup instructions are in README).
+const firebaseConfig = { apiKey:"PASTE_API_KEY", authDomain:"PASTE_PROJECT.firebaseapp.com", projectId:"PASTE_PROJECT_ID", appId:"PASTE_APP_ID" };
+let db=null; try { if(!firebaseConfig.apiKey.startsWith("PASTE_")) db=getFirestore(initializeApp(firebaseConfig)); } catch(e){console.error(e);}
+const $=id=>document.getElementById(id); let chosen=0,name="",attempt=1,best=0,points=[],drawing=false,currentScore=null;
+const wishes=[
+["May 2027 open the door to beautiful beginnings, brave dreams and countless reasons to be happy.","Keep smiling — your smile can make even an ordinary day shine."],
+["May your home be filled with peace, your heart with love and your days with laughter all year long.","Keep smiling — happiness looks wonderful on you."],
+["May every new morning bring fresh hope, exciting opportunities and a little magic into your life.","Keep smiling — brighter days are always worth welcoming."],
+["May your hard work turn into success and every challenge make you stronger than before.","Keep smiling — you are capable of amazing things."],
+["Wishing you a year full of loyal friends, warm memories and moments that make your heart happy.","Keep smiling — your smile is a gift to everyone around you."],
+["May 2027 bring good health, calm thoughts, family happiness and dreams coming true.","Keep smiling — may joy follow you wherever you go."],
+["May you find the courage to chase your dreams and the confidence to believe in yourself.","Keep smiling — never forget how special your light is."],
+["May your efforts bloom into success and your life be sprinkled with wonderful surprises.","Keep smiling — let your positivity light up the year."],
+["May love, good fortune and endless opportunities find their way to you throughout 2027.","Keep smiling — the world is brighter with your smile."]
+];
+window.go=id=>{document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');scrollTo(0,0)};
+$('numbers').innerHTML=Array.from({length:9},(_,i)=>`<button class="num n${i+1}" onclick="pick(${i+1})">${i+1}</button>`).join('');
+window.pick=n=>{chosen=n;$('wishTitle').textContent=`Your lucky number is ${n} ✨`;$('wishText').textContent=wishes[n-1][0];$('smileText').textContent=wishes[n-1][1];go('wish')};
+window.saveName=()=>{let v=$('visitorName').value.trim();if(!v){$('nameStatus').textContent='Please enter your name.';return}name=v;go('game')};
+const canvas=$('draw'),ctx=canvas.getContext('2d');ctx.strokeStyle='#f4d28a';ctx.lineWidth=6;ctx.lineCap='round';
+function point(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;points=[point(e)];currentScore=null;$('saveTry').disabled=true;ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let q=point(e);points.push(q);ctx.lineTo(q.x,q.y);ctx.stroke()});
+function endDraw(){if(!drawing)return;drawing=false;if(points.length<14){$('gameStatus').textContent='Please draw a larger, complete circle.';return}let cx=points.reduce((a,p)=>a+p.x,0)/points.length,cy=points.reduce((a,p)=>a+p.y,0)/points.length,rs=points.map(p=>Math.hypot(p.x-cx,p.y-cy)),mean=rs.reduce((a,b)=>a+b,0)/rs.length,sd=Math.sqrt(rs.reduce((a,r)=>a+(r-mean)**2,0)/rs.length),closure=Math.hypot(points[0].x-points.at(-1).x,points[0].y-points.at(-1).y)/Math.max(mean,1);currentScore=Math.max(0,Math.min(100,Math.round(100-(sd/Math.max(mean,1))*100-closure*12)));$('gameStatus').textContent=`Circle detected · Accuracy ${currentScore}% · Tap Save this attempt.`;$('saveTry').disabled=false}
+canvas.addEventListener('pointerup',endDraw);canvas.addEventListener('pointercancel',endDraw);
+window.clearDraw=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);points=[];currentScore=null;$('saveTry').disabled=true;$('gameStatus').textContent='Draw a complete circle above.'};
+window.saveTry=()=>{if(currentScore===null)return;best=Math.max(best,currentScore);$('best').textContent=best+'%';$('gameContinue').disabled=false;$('saveTry').disabled=true;if(attempt<3){attempt++;$('attempt').textContent=attempt;$('gameStatus').textContent=`Saved! Best score ${best}%. You can continue or draw another circle.`}else $('gameStatus').textContent=`All 3 attempts used. Your best score is ${best}%. Continue when ready.`;clearDraw()};
+window.finishGame=()=>go('message');
+window.sendMessage=async()=>{let message=$('msg').value.trim();if(!message){$('sendStatus').textContent='Please write a message first.';return}if(!db){$('sendStatus').textContent='Website setup is incomplete. Add Firebase config using the setup guide before sending.';return}let btn=$('sendBtn');btn.disabled=true;$('sendStatus').textContent='Sending securely…';try{await addDoc(collection(db,'messages'),{name,number:chosen,message,createdAt:serverTimestamp()});$('msg').value='';$('sendStatus').textContent='Message sent successfully! Thank you ❤️';setTimeout(()=>go('thanks'),1200)}catch(e){$('sendStatus').textContent='Could not send right now. Please check your internet and try again.';console.error(e)}finally{btn.disabled=false}};
+</script>
+</body></html>
